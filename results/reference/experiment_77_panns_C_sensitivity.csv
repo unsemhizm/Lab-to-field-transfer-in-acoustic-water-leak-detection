@@ -1,0 +1,5 @@
+task,C,auc,acc,sens,spec,auc_8092,device_auc
+"lab LOEO, 40 scenarios",0.1,0.8711,0.85,0.9688,0.375,,
+"lab LOEO, 40 scenarios",0.01,0.8633,0.85,0.9688,0.375,,
+"field zero-shot, 18 sites",0.1,0.35,0.2222,0.4,0.0,0.875,0.8831
+"field zero-shot, 18 sites",0.01,0.325,0.3333,0.4,0.25,0.9167,0.9481

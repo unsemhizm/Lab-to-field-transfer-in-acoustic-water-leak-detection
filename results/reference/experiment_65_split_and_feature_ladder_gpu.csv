@@ -1,0 +1,13 @@
+dataset,features,classifier,n_sites,n_recs,n_win_ov,n_win_disjoint,T1_overlap_win_auc,T1_overlap_win_acc,T2_disjoint_win_auc,T2_disjoint_win_acc,T3_recording_auc,T3_recording_acc,T4_site_loso_auc,T4_site_loso_acc,drop_disjoint_to_loso_auc,drop_recording_to_loso_auc
+Gürültü Kaydedici 4096 Hz (30 istasyon),PANNs (2048d),GPU-LR,30,56,774,415,0.9949,0.9767,0.9798,0.9542,0.7795,0.75,0.625,0.5,0.3548,0.1545
+Gürültü Kaydedici 4096 Hz (30 istasyon),PANNs (2048d),GPU-MLP,30,56,774,415,0.9925,0.9457,0.9742,0.8988,0.7333,0.6429,0.61,0.4333,0.3642,0.1233
+Gürültü Kaydedici 4096 Hz (30 istasyon),PANNs (2048d),GPU-XGB,30,56,774,415,0.9971,0.9767,0.9801,0.9229,0.7513,0.7143,0.625,0.5667,0.3551,0.1263
+Gürültü Kaydedici 4096 Hz (30 istasyon),F68 Klasik (MFCC+Spektral+RMS),GPU-LR,30,56,1604,830,0.9814,0.9302,0.9743,0.9108,0.8269,0.7679,0.735,0.6667,0.2393,0.0919
+Gürültü Kaydedici 4096 Hz (30 istasyon),F68 Klasik (MFCC+Spektral+RMS),GPU-MLP,30,56,1604,830,0.9999,0.995,0.9988,0.9855,0.8603,0.75,0.805,0.7333,0.1938,0.0553
+Gürültü Kaydedici 4096 Hz (30 istasyon),F68 Klasik (MFCC+Spektral+RMS),GPU-XGB,30,56,1604,830,0.9999,0.9988,0.9999,0.9976,0.8474,0.7321,0.81,0.6333,0.1899,0.0374
+Gürültü Kaydedici 4096 Hz (30 istasyon),INV (57 Cihaz-Değişmez),GPU-LR,30,56,1604,830,0.9309,0.8579,0.918,0.8373,0.8282,0.7857,0.715,0.6,0.203,0.1132
+Gürültü Kaydedici 4096 Hz (30 istasyon),INV (57 Cihaz-Değişmez),GPU-MLP,30,56,1604,830,0.9815,0.9333,0.9607,0.9,0.8115,0.8036,0.765,0.6667,0.1957,0.0465
+Gürültü Kaydedici 4096 Hz (30 istasyon),INV (57 Cihaz-Değişmez),GPU-XGB,30,56,1604,830,0.9998,0.9938,0.9991,0.9831,0.7795,0.7143,0.705,0.5667,0.2941,0.0745
+Saha Hidrofon 8092 Hz (11 saha noktası),PANNs (2048d),GPU-LR,11,52,468,260,0.9697,0.9338,0.9393,0.9115,0.9812,0.9423,1.0,1.0,-0.0607,-0.0188
+Saha Hidrofon 8092 Hz (11 saha noktası),PANNs (2048d),GPU-XGB,11,52,468,260,0.9522,0.906,0.9163,0.8885,0.9792,0.9423,1.0,0.9091,-0.0837,-0.0208
+Saha Hidrofon 8092 Hz (11 saha noktası),F68 Klasik (MFCC+Spektral+RMS),GPU-XGB,11,52,988,520,0.9905,0.9555,0.9707,0.9365,1.0,1.0,0.9167,0.8182,0.054,0.0833

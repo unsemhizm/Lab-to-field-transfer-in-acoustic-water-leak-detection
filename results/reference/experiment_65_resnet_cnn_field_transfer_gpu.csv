@@ -1,0 +1,3 @@
+model,lab_inner_val_win_auc,field_18_win_auc,field_18_site_auc,field_18_ci95_lo,field_18_ci95_hi,field_8092_11_site_auc,mean_prob_noleak,mean_prob_leak
+2B ResNet-CNN (doğrudan sigmoid başlık),0.6991,0.7206,0.75,0.475,0.975,0.5,0.1408,0.3204
+2B ResNet-CNN + GPU-XGBoost başlık,0.6991,0.6653,0.6625,0.375,0.9125,0.2083,0.36,0.5945

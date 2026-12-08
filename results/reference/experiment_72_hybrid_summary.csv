@@ -1,0 +1,2 @@
+model,n_sites,window_auc,site_auc,ci95_lo,ci95_hi,acc_05,sens_05,spec_05,mean_score_leak,mean_score_noleak
+HybridLeakDetector hydrophone branch + XGBoost (run_14 settings),18,0.2053,0.15,0.0,0.4,0.4444,0.8,0.0,0.5879,0.8924

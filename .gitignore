@@ -1,0 +1,10 @@
+# raw audio and derived arrays are not distributed
+data/raw/
+data/processed/
+cache/
+results/runs/
+figures/output/*.pdf
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+deliverables/

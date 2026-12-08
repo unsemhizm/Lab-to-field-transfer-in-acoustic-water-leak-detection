@@ -1,0 +1,2 @@
+n_sites,site_auc,w8092_auc,w8092_p,w8092_ci_lo,w8092_ci_hi,w8092_gap,brier,correct_global,correct_loso
+18,0.7,1.0,0.006060606060606061,1.0,1.0,0.37926953958100124,0.310679435523061,13,12

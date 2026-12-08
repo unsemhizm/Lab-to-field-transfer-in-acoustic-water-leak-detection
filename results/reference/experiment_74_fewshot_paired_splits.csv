@@ -1,0 +1,9 @@
+comparison,scope,n_splits,mean_delta,median_delta,wins,ties,losses
+PANNs S4 LR-PRIOR l=0.1 − PANNs S0 LAB,all splits,84,0.0198,0.0,31,44,9
+PANNs S4 LR-PRIOR l=0.1 − PANNs S0 LAB,held-out Leak_3.1,28,0.0952,0.1667,16,12,0
+PANNs S4 LR-PRIOR l=0.1 − PANNs S0 LAB,held-out Leak_3.2,28,-0.0298,0.0,0,25,3
+PANNs S4 LR-PRIOR l=0.1 − PANNs S0 LAB,held-out Leak_3.3,28,-0.006,0.1667,15,7,6
+PANNs S4 LR-PRIOR l=0.1 − PANNs S1 FIELD,all splits,84,0.0873,0.0,24,58,2
+PANNs S4 LR-PRIOR l=0.1 − PANNs S1 FIELD,held-out Leak_3.1,28,0.1667,0.0833,14,13,1
+PANNs S4 LR-PRIOR l=0.1 − PANNs S1 FIELD,held-out Leak_3.2,28,0.1012,0.0,10,18,0
+PANNs S4 LR-PRIOR l=0.1 − PANNs S1 FIELD,held-out Leak_3.3,28,-0.006,0.0,0,27,1

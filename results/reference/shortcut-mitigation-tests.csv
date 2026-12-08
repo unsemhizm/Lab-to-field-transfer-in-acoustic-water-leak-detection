@@ -1,0 +1,7 @@
+rho,method,metric,delta_mean,delta_std,p,p_holm
+0.7,aug,auc_swap,0.203,0.0509,0.002,0.0117
+0.7,aug,auc_neutral,0.0417,0.0276,0.0039,0.0117
+0.9,aug,auc_swap,0.4059,0.0393,0.002,0.0117
+0.9,aug,auc_neutral,0.0864,0.0433,0.002,0.0117
+1.0,aug,auc_swap,0.4929,0.0243,0.002,0.0117
+1.0,aug,auc_neutral,0.1342,0.0397,0.002,0.0117

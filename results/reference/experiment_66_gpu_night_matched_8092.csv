@@ -1,0 +1,9 @@
+subset,method,n_sites,site_auc,window_auc,ci95_lo,ci95_hi,exact_perm_p,notes
+No-Leak_2 Saat Probu (8 kaçaksız 8092 Hz nokta: 4 Gece vs 4 Gündüz/Akşam),"PANNs Doğrusal Saat Probu (LOSO, C=0.1)",8,1.0,0.9375,,,0.0143,Sızıntı yokken bile gece vs gündüz/akşam kaydı gömmede ayrışır mı?
+8092 Hz Tüm Alt Küme (3 Gece Kaçak vs 8 Kaçaksız [4 Gece + 4 Gündüz]),PANNs Sıfır-Örnekli (LAB),11,0.9167,0.7065,0.75,1.0,0.0242,Tam permütasyon kombinasyonu = 165
+8092 Hz Saat-Eşleştirilmiş Saf Gece (03:30-04:30: 3 Kaçak vs 4 Gece Kaçaksız),PANNs Sıfır-Örnekli (LAB),7,0.8333,0.4837,0.5,1.0,0.1143,Tam permütasyon kombinasyonu = 35
+8092 Hz Tüm Alt Küme (3 Gece Kaçak vs 8 Kaçaksız [4 Gece + 4 Gündüz]),PANNs + Rastgele Kanal Artırımı (Sıfır-Örnekli),11,0.8333,0.5645,0.5417,1.0,0.0667,Tam permütasyon kombinasyonu = 165
+8092 Hz Saat-Eşleştirilmiş Saf Gece (03:30-04:30: 3 Kaçak vs 4 Gece Kaçaksız),PANNs + Rastgele Kanal Artırımı (Sıfır-Örnekli),7,0.9167,0.4269,0.6667,1.0,0.0571,Tam permütasyon kombinasyonu = 35
+8092 Hz Saat-Eşleştirilmiş Saf Gece (03:30-04:30: 3 Kaçak vs 4 Gece Kaçaksız),"Saha İçi Saf Gece LOSO (PANNs + LR, 7 kat)",7,1.0,0.8687,1.0,1.0,0.0286,Gündüz/akşam kayıtları tamamen dışarıda (35 permütasyon)
+8092 Hz Saat-Eşleştirilmiş Saf Gece (03:30-04:30: 3 Kaçak vs 4 Gece Kaçaksız),"1+1 Saf Gece LR-PRIOR (l=0.1, 12 bölme)",7,1.0,,1.0,1.0,,"Ortanca AUC=1.000, @0.5 Doğruluk=0.950"
+8092 Hz Saat-Eşleştirilmiş Saf Gece (03:30-04:30: 3 Kaçak vs 4 Gece Kaçaksız),"2+2 Saf Gece LR-PRIOR (l=0.1, 18 bölme)",7,1.0,,1.0,1.0,,"Ortanca AUC=1.000, @0.5 Doğruluk=1.000"

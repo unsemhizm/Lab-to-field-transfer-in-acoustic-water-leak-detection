@@ -1,0 +1,7 @@
+phase,model,n_units,auc_primary,ci95_lo,ci95_hi,acc_05,sens_05,spec_05,auc_8092_11,hw_shortcut_auc,nl_30_auc
+"Lab 40-Senaryo LOEO (Ortak Bant: 4096 Hz, 50-1946 Hz, RMS=0.05)",Ortak-Bant Lab 40-Katlı LOEO: 2B ResNet-CNN (Doğrudan Sigmoid),40,0.7266,0.4844,0.9297,0.825,0.9062,0.5,,,
+"Lab 40-Senaryo LOEO (Ortak Bant: 4096 Hz, 50-1946 Hz, RMS=0.05)",Ortak-Bant Lab 40-Katlı LOEO: 2B ResNet-CNN (Dondurulmuş 256d + L2-LR),40,0.9531,0.8594,1.0,0.9,0.9062,0.875,,,
+"Lab 40-Senaryo LOEO (Ortak Bant: 4096 Hz, 50-1946 Hz, RMS=0.05)",Ortak-Bant Lab 40-Katlı LOEO: PANNs CNN14 (Dondurulmuş 2048d + L2-LR),40,0.8711,0.6522,1.0,0.85,0.9688,0.375,,,
+"Sıfır-Örnekli Saha Aktarımı (Ortak Bant, Lab Val AUC=1.000)",Ortak-Bant 2B ResNet-CNN Sıfır-Örnekli (Doğrudan Sigmoid),18,0.175,0.0,0.4125,0.1667,0.3,0.0,0.5833,1.0,0.375
+"Sıfır-Örnekli Saha Aktarımı (Ortak Bant, Lab Val AUC=1.000)",Ortak-Bant 2B ResNet-CNN Sıfır-Örnekli (Dondurulmuş 256d + L2-LR C=0.01),18,0.1625,0.0,0.375,0.1667,0.3,0.0,0.5417,1.0,0.375
+"Sıfır-Örnekli Saha Aktarımı (Ortak Bant, Lab Val AUC=1.000)",Ortak-Bant 2B ResNet-CNN Sıfır-Örnekli (Dondurulmuş 256d + GPU-XGBoost),18,0.1,0.0,0.275,0.2778,0.1,0.5,0.3333,1.0,0.355

@@ -1,0 +1,25 @@
+# Versions used for the paper (Windows 11, Python 3.10, NVIDIA RTX 4050 Laptop GPU, CUDA 12.1).
+#   conda env create -f environment.yml && conda activate lab2field && pip install -e .
+name: lab2field
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.5.1+cu121
+      - numpy==2.2.6
+      - scipy==1.15.3
+      - pandas==2.3.3
+      - scikit-learn==1.7.2
+      - xgboost==3.2.0
+      - librosa==0.11.0
+      - soundfile==0.14.0
+      - PyWavelets==1.9.0
+      - joblib==1.6.0
+      - matplotlib==3.10.9
+      - panns-inference==0.1.1
+      - transformers          # AST embeddings (Appendix C) only
+      - vmdpy==0.2            # legacy HybridLeakDetector preprocessing only
+      - pytest

@@ -1,0 +1,4 @@
+dataset,features,classifier,n_sites,n_recs,n_win_ov,n_win_disjoint,T1_overlap_win_auc,T1_overlap_win_acc,T2_disjoint_win_auc,T2_disjoint_win_acc,T3_recording_auc,T3_recording_acc,T4_site_loso_auc,T4_site_loso_acc,drop_disjoint_to_loso_auc,drop_recording_to_loso_auc
+Saha Hidrofon 8092 Hz (11 saha noktası),PANNs (2048d),GPU-LR,11,52,468,260,0.9697,0.9338,0.9393,0.9115,0.9812,0.9423,1.0,1.0,-0.0607,-0.0188
+Saha Hidrofon 8092 Hz (11 saha noktası),PANNs (2048d),GPU-XGB,11,52,468,260,0.9522,0.906,0.9163,0.8885,0.9792,0.9423,1.0,0.9091,-0.0837,-0.0208
+Saha Hidrofon 8092 Hz (11 saha noktası),F68 Klasik (MFCC+Spektral+RMS),GPU-XGB,11,52,988,520,0.9905,0.9555,0.9707,0.9365,1.0,1.0,0.9167,0.8182,0.054,0.0833

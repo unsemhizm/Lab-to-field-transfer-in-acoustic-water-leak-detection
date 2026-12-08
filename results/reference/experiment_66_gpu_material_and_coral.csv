@@ -1,0 +1,24 @@
+category,subset_or_method,n_units,auc_primary,auc_secondary_8092,hw_shortcut_auc,acc_or_recall_4096,notes
+A. Etiketsiz Alan Hizalama vs Kanal Artırımı (18 Hidrofon Noktası),PANNs Sıfır-Örnekli (Standart Lab Ölçekleme),18,0.325,0.9167,0.9481,0.1429,"Mean P(4096)=0.283, Mean P(8092)=0.862"
+A. Etiketsiz Alan Hizalama vs Kanal Artırımı (18 Hidrofon Noktası),PANNs + Etiketsiz Genel CORAL (18 Nokta Ortak Kovaryans),18,0.325,0.3333,0.6753,0.7143,"Mean P(4096)=0.585, Mean P(8092)=0.642"
+A. Etiketsiz Alan Hizalama vs Kanal Artırımı (18 Hidrofon Noktası),PANNs + Cihaz-Bazlı CORAL (4096 ve 8092 Ayrı Kovaryans),18,0.6375,0.4167,0.2597,1.0,"Mean P(4096)=0.673, Mean P(8092)=0.609"
+A. Etiketsiz Alan Hizalama vs Kanal Artırımı (18 Hidrofon Noktası),PANNs + Cihaz-Bazlı Z-Skor (devnorm),18,0.4,0.3333,0.4805,0.8571,"Mean P(4096)=0.705, Mean P(8092)=0.690"
+A. Etiketsiz Alan Hizalama vs Kanal Artırımı (18 Hidrofon Noktası),PANNs + Rastgele Kanal Artırımı (Saha Verisiz Spektral Değişmezlik),18,0.6375,0.8333,0.5065,0.8571,"Mean P(4096)=0.784, Mean P(8092)=0.866"
+"B. Boru Malzemesi Katmanlı Denetim — Tüm Gürültü Kaydedici (56 WAV, 30 istasyon)",PANNs Sıfır-Örnekli (Lab PVC -> Saha),30,0.45,,,0.4,Pencere AUC=0.348
+"B. Boru Malzemesi Katmanlı Denetim — Tüm Gürültü Kaydedici (56 WAV, 30 istasyon)",PANNs + Kanal Artırımı Sıfır-Örnekli,30,0.43,,,0.3333,Pencere AUC=0.319
+"B. Boru Malzemesi Katmanlı Denetim — Tüm Gürültü Kaydedici (56 WAV, 30 istasyon)",PANNs + Etiketsiz CORAL Sıfır-Örnekli,30,0.445,,,0.5667,Pencere AUC=0.418
+"B. Boru Malzemesi Katmanlı Denetim — Tüm Gürültü Kaydedici (56 WAV, 30 istasyon)","Tam WAV Dosyası Bölmesi (5-kat, PANNs+LR)",56,0.7795,,,0.75,Aynı istasyonun farklı WAV dosyaları eğitim ve teste düşebilir
+"B. Boru Malzemesi Katmanlı Denetim — Tüm Gürültü Kaydedici (56 WAV, 30 istasyon)",İstasyon Dışı Tam LOSO (Saha PANNs+LR),30,0.625,,,0.5,İstasyon kimliği sızıntısı tamamen kapalı
+"B. Boru Malzemesi Katmanlı Denetim — Tüm Gürültü Kaydedici (56 WAV, 30 istasyon)",İstasyon Dışı Tam LOSO (PANNs + LR-PRIOR l=0.1),30,0.635,,,0.5,Lab öncüllü istasyon dışı LOSO
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Metal Boru (30 WAV, 21 istasyon: 12 Kaçak, 9 Sağlam)",PANNs Sıfır-Örnekli (Lab PVC -> Saha),21,0.463,,,0.381,Pencere AUC=0.427
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Metal Boru (30 WAV, 21 istasyon: 12 Kaçak, 9 Sağlam)",PANNs + Kanal Artırımı Sıfır-Örnekli,21,0.4167,,,0.3333,Pencere AUC=0.386
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Metal Boru (30 WAV, 21 istasyon: 12 Kaçak, 9 Sağlam)",PANNs + Etiketsiz CORAL Sıfır-Örnekli,21,0.5185,,,0.5714,Pencere AUC=0.440
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Metal Boru (30 WAV, 21 istasyon: 12 Kaçak, 9 Sağlam)","Tam WAV Dosyası Bölmesi (5-kat, PANNs+LR)",30,0.8044,,,0.7333,Aynı istasyonun farklı WAV dosyaları eğitim ve teste düşebilir
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Metal Boru (30 WAV, 21 istasyon: 12 Kaçak, 9 Sağlam)",İstasyon Dışı Tam LOSO (Saha PANNs+LR),21,0.7593,,,0.7143,İstasyon kimliği sızıntısı tamamen kapalı
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Metal Boru (30 WAV, 21 istasyon: 12 Kaçak, 9 Sağlam)",İstasyon Dışı Tam LOSO (PANNs + LR-PRIOR l=0.1),21,0.7778,,,0.7143,Lab öncüllü istasyon dışı LOSO
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Plastik/NonMetal Boru (26 WAV, 11 istasyon: 9 Kaçak, 2 Sağlam [14/15 dosya tek istasyon!])",PANNs Sıfır-Örnekli (Lab PVC -> Saha),11,0.1111,,,0.4545,Pencere AUC=0.247
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Plastik/NonMetal Boru (26 WAV, 11 istasyon: 9 Kaçak, 2 Sağlam [14/15 dosya tek istasyon!])",PANNs + Kanal Artırımı Sıfır-Örnekli,11,0.1667,,,0.2727,Pencere AUC=0.263
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Plastik/NonMetal Boru (26 WAV, 11 istasyon: 9 Kaçak, 2 Sağlam [14/15 dosya tek istasyon!])",PANNs + Etiketsiz CORAL Sıfır-Örnekli,11,0.1667,,,0.5455,Pencere AUC=0.405
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Plastik/NonMetal Boru (26 WAV, 11 istasyon: 9 Kaçak, 2 Sağlam [14/15 dosya tek istasyon!])","Tam WAV Dosyası Bölmesi (5-kat, PANNs+LR)",26,0.7939,,,0.6154,Aynı istasyonun farklı WAV dosyaları eğitim ve teste düşebilir
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Plastik/NonMetal Boru (26 WAV, 11 istasyon: 9 Kaçak, 2 Sağlam [14/15 dosya tek istasyon!])",İstasyon Dışı Tam LOSO (Saha PANNs+LR),11,0.1111,,,0.2727,İstasyon kimliği sızıntısı tamamen kapalı
+"B. Boru Malzemesi Katmanlı Denetim — Yalnızca Plastik/NonMetal Boru (26 WAV, 11 istasyon: 9 Kaçak, 2 Sağlam [14/15 dosya tek istasyon!])",İstasyon Dışı Tam LOSO (PANNs + LR-PRIOR l=0.1),11,0.0,,,0.4545,Lab öncüllü istasyon dışı LOSO

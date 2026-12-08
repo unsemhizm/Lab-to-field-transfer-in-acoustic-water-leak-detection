@@ -1,0 +1,8 @@
+probe,win_auc,win_bal_acc,site_auc,site_bal_acc,n_sites,phi_class_hw
+"leak (LOSO, all 18)",0.958,0.908,1.0,0.95,18,-0.714
+"hardware 4096/8092 (LOSO, all 18)",1.0,1.0,1.0,1.0,18,-0.714
+"hardware within leak sites (LOSO, 10)",1.0,1.0,1.0,1.0,10,-0.714
+"leak within 8092 (LOSO, 11)",0.906,0.825,1.0,1.0,11,-0.714
+device-only oracle (hw flag -> leak),0.85,,0.85,,18,-0.714
+leak-probe score -> hardware AUC (4096 vs 8092),0.98,,,,18,-0.714
+ceiling: perfect leak classifier -> hardware AUC,0.885,,,,18,-0.714

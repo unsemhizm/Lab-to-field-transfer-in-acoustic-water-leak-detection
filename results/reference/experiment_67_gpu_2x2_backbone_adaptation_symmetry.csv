@@ -1,0 +1,33 @@
+backbone,setting,n_splits,method,mean_auc,sd_auc,median_auc,min_auc,mean_acc_05
+Ortak-Bant 2B ResNet-CNN (256d),1+1,24,2B ResNet-CNN Sıfır-Örnekli (LAB),0.5,0.0843,0.5,0.3571,0.2222
+Ortak-Bant 2B ResNet-CNN (256d),1+1,24,2B ResNet-CNN Uçtan Uca Fine-Tuning (Tüm Evrişim Katmanları Açık),0.6726,0.2802,0.6429,0.1429,0.7639
+Ortak-Bant 2B ResNet-CNN (256d),1+1,24,2B ResNet-CNN Son-Blok Fine-Tuning (Üst ResNet Bloğu Açık),0.5476,0.188,0.5,0.2857,0.4815
+Ortak-Bant 2B ResNet-CNN (256d),1+1,24,2B ResNet-CNN Sıfır-Örnekli (Dondurulmuş L2-LR),0.5417,0.0757,0.5357,0.4286,0.2222
+Ortak-Bant 2B ResNet-CNN (256d),1+1,24,2B ResNet-CNN Dondurulmuş + Yalnızca-Saha Doğrusal (FIELD),0.7411,0.2418,0.8214,0.3571,0.6389
+Ortak-Bant 2B ResNet-CNN (256d),1+1,24,2B ResNet-CNN Dondurulmuş + Öncüllü Doğrusal (LR-PRIOR l=0.1),0.8065,0.2302,0.8929,0.4286,0.6759
+Ortak-Bant 2B ResNet-CNN (256d),1+2,84,2B ResNet-CNN Sıfır-Örnekli (Dondurulmuş L2-LR),0.5417,0.1086,0.5417,0.3333,0.25
+Ortak-Bant 2B ResNet-CNN (256d),1+2,84,2B ResNet-CNN Dondurulmuş + Yalnızca-Saha Doğrusal (FIELD),0.8532,0.2116,1.0,0.1667,0.7783
+Ortak-Bant 2B ResNet-CNN (256d),1+2,84,2B ResNet-CNN Dondurulmuş + Öncüllü Doğrusal (LR-PRIOR l=0.1),0.8879,0.1938,1.0,0.3333,0.7932
+Ortak-Bant 2B ResNet-CNN (256d),1+2,84,2B ResNet-CNN Uçtan Uca Fine-Tuning (Tüm Evrişim Katmanları Açık),0.7981,0.2298,0.9167,0.3333,0.7054
+Ortak-Bant 2B ResNet-CNN (256d),1+2,84,2B ResNet-CNN Son-Blok Fine-Tuning (Üst ResNet Bloğu Açık),0.7569,0.2948,0.875,0.1667,0.6667
+Ortak-Bant 2B ResNet-CNN (256d),2+2,84,2B ResNet-CNN Sıfır-Örnekli (LAB),0.5,0.1486,0.5,0.1667,0.1429
+Ortak-Bant 2B ResNet-CNN (256d),2+2,84,2B ResNet-CNN Uçtan Uca Fine-Tuning (Tüm Evrişim Katmanları Açık),0.6786,0.3091,0.6667,0.0,0.7381
+Ortak-Bant 2B ResNet-CNN (256d),2+2,84,2B ResNet-CNN Son-Blok Fine-Tuning (Üst ResNet Bloğu Açık),0.5992,0.2442,0.5,0.0,0.5068
+Ortak-Bant 2B ResNet-CNN (256d),2+2,84,2B ResNet-CNN Sıfır-Örnekli (Dondurulmuş L2-LR),0.5417,0.1237,0.5,0.3333,0.1429
+Ortak-Bant 2B ResNet-CNN (256d),2+2,84,2B ResNet-CNN Dondurulmuş + Yalnızca-Saha Doğrusal (FIELD),0.8095,0.2415,1.0,0.3333,0.7228
+Ortak-Bant 2B ResNet-CNN (256d),2+2,84,2B ResNet-CNN Dondurulmuş + Öncüllü Doğrusal (LR-PRIOR l=0.1),0.879,0.2216,1.0,0.3333,0.7755
+PANNs CNN14 (2048d),1+1,24,PANNs S0 LAB (Sıfır-Örnekli),0.9167,0.0455,0.9286,0.8571,0.4167
+PANNs CNN14 (2048d),1+1,24,PANNs MLP-FT (Lab Ön-Eğitim + Saha İnce Ayar),0.8363,0.1405,0.8571,0.5714,0.5833
+PANNs CNN14 (2048d),1+1,24,PANNs MLP-Saha (Sıfırdan 2-Katmanlı Ağ),0.744,0.1364,0.7143,0.5,0.537
+PANNs CNN14 (2048d),1+1,24,PANNs S1 FIELD (Yalnızca Saha Doğrusal),0.7708,0.1799,0.7857,0.5,0.5926
+PANNs CNN14 (2048d),1+1,24,"PANNs S4 LR-PRIOR (l=0.1, Öncüllü Doğrusal)",0.8512,0.1786,0.9643,0.5,0.6806
+PANNs CNN14 (2048d),1+2,84,PANNs S0 LAB (Sıfır-Örnekli),0.9167,0.0593,0.9167,0.8333,0.4375
+PANNs CNN14 (2048d),1+2,84,PANNs MLP-FT (Lab Ön-Eğitim + Saha İnce Ayar),0.9028,0.126,1.0,0.5833,0.7545
+PANNs CNN14 (2048d),1+2,84,PANNs MLP-Saha (Sıfırdan 2-Katmanlı Ağ),0.8522,0.1371,0.875,0.5,0.7545
+PANNs CNN14 (2048d),1+2,84,PANNs S1 FIELD (Yalnızca Saha Doğrusal),0.881,0.1756,1.0,0.4167,0.808
+PANNs CNN14 (2048d),1+2,84,"PANNs S4 LR-PRIOR (l=0.1, Öncüllü Doğrusal)",0.9266,0.1443,1.0,0.4167,0.8527
+PANNs CNN14 (2048d),2+2,84,PANNs S0 LAB (Sıfır-Örnekli),0.9167,0.0838,0.9167,0.8333,0.3571
+PANNs CNN14 (2048d),2+2,84,PANNs MLP-FT (Lab Ön-Eğitim + Saha İnce Ayar),0.9226,0.133,1.0,0.5,0.6973
+PANNs CNN14 (2048d),2+2,84,PANNs MLP-Saha (Sıfırdan 2-Katmanlı Ağ),0.8611,0.2146,1.0,0.0,0.7381
+PANNs CNN14 (2048d),2+2,84,PANNs S1 FIELD (Yalnızca Saha Doğrusal),0.8552,0.2114,1.0,0.3333,0.7381
+PANNs CNN14 (2048d),2+2,84,"PANNs S4 LR-PRIOR (l=0.1, Öncüllü Doğrusal)",0.9365,0.1675,1.0,0.3333,0.8044

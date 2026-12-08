@@ -1,0 +1,9 @@
+quantity,n_units,estimate,ci95_lo,ci95_hi
+LeakNet lab LOEO run 1,40,0.9648,0.8945,1.0
+LeakNet lab LOEO run 2,40,0.8672,0.625,1.0
+"PANNs zero-shot, 18 sites",18,0.325,0.0872,0.6125
+"PANNs + channel aug, 18 sites",18,0.6625,0.375,0.925
+"Signal-free WAV-header rule, 18 sites",18,0.85,0.7,1.0
+Paired diff: channel aug − zero-shot,18,0.3375,0.025,0.6375
+Paired diff: channel aug − signal-free rule,18,-0.1875,-0.5375,0.15
+"Nested LOSO, 18 sites",18,0.7,0.425,0.925

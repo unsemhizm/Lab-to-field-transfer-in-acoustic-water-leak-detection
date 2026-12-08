@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab2field"
+version = "1.0.0"
+description = "Evaluation code for lab-to-field transfer in acoustic water-leak detection on open data"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+# Versions used for the paper. PyTorch is listed without its CUDA build: install the CUDA wheel first
+# (see README.md), otherwise pip installs the CPU build and every GPU step stops with a clear message.
+dependencies = [
+    "torch>=2.5",
+    "numpy==2.2.6",
+    "scipy==1.15.3",
+    "pandas==2.3.3",
+    "scikit-learn==1.7.2",
+    "xgboost==3.2.0",
+    "librosa==0.11.0",
+    "soundfile==0.14.0",
+    "PyWavelets==1.9.0",
+    "joblib==1.6.0",
+    "matplotlib==3.10.9",
+    "panns-inference==0.1.1",
+]
+
+[project.optional-dependencies]
+appendix = ["transformers"]          # AST embeddings (Appendix C)
+legacy = ["vmdpy==0.2"]              # HybridLeakDetector preprocessing
+test = ["pytest"]
+
+[project.scripts]
+lab2field-fetch-data = "lab2field.fetch:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

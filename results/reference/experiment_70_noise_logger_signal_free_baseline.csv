@@ -1,0 +1,6 @@
+cue,model_visible,n_stations,raw_auc_higher_is_leak,best_direction_auc,ci95_lo,ci95_hi,perm_p,notes
+duration_s,True,30,0.5475,0.5475,0.3649,0.725,0.6894,
+year,True,30,0.315,0.685,0.455,0.89,0.0945,
+month,True,30,0.6325,0.6325,0.42,0.8275,0.2514,
+n_recordings,False,30,0.2075,0.7925,0.625,0.94,0.0029,
+time_of_day_coverage,True,30,,,,,,time in name: leak 4/26 files (night 4); no-leak 30/30 files (night 2)
