@@ -1,6 +1,6 @@
 # Lab-to-field transfer in acoustic water-leak detection: an evaluation on open data
 
-Code, reference results and figures for **[title — fixed after advisor review]** ([authors], [year]).
+Code, reference results and figures for the paper.
 
 Models trained on open acoustic leak data are often reported at 90–100 % accuracy. This repository
 contains the evaluation behind our paper, which asks how much of that score comes from the leak sound
@@ -12,9 +12,9 @@ depot. All field results are exploratory: they rest on one depot and a small num
 
 The framework has two parts that need no new data collection:
 
-* **Evaluate on independent units, not windows.** Scores are averaged per lab scenario (40), field site
+- **Evaluate on independent units, not windows.** Scores are averaged per lab scenario (40), field site
   (18) or noise-logger station (30) before any AUC is computed.
-* **Compare every result with a signal-free rule.** The rule reads only the sample rate in the WAV
+- **Compare every result with a signal-free rule.** The rule reads only the sample rate in the WAV
   header (4096 Hz → 1.0, 8092 Hz → 0.5) and never touches the audio.
 
 ## Q1. Does a lab model transfer to the field?
@@ -122,10 +122,6 @@ single versioned source and their authors are credited; see `data/README.md`.
 
 ## Licence
 
-* Code: MIT License (`LICENSE`).
-* Results, figures and the lab file tables: CC BY 4.0 (`LICENSE-results`).
-* Raw audio: not included; CC BY 4.0 by the dataset authors (see Data above).
-
-## Citation
-
-If you use this code or the results, please cite the paper: [citation added on publication].
+- Code: MIT License (`LICENSE`).
+- Results, figures and the lab file tables: CC BY 4.0 (`LICENSE-results`).
+- Raw audio: not included; CC BY 4.0 by the dataset authors (see Data above).
