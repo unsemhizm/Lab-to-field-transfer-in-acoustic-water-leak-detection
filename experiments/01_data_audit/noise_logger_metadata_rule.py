@@ -47,7 +47,13 @@ def main():
         out.append(dict(cue=cue, model_visible=cue != "n_recordings", n_stations=len(st), raw_auc_higher_is_leak=raw,
                         best_direction_auc=best, ci95_lo=np.percentile(boots, 2.5), ci95_hi=np.percentile(boots, 97.5),
                         perm_p=(1 + np.sum(perm >= best)) / (1 + len(perm))))
+    # descriptive note row (no AUC): how many file names carry a time stamp, and how many are at night
+    hour = pd.to_numeric(df.hhmm.str[:2], errors="coerce")
+    cover = "; ".join(f"{name} {int(hour[df.y == lab].notna().sum())}/{int((df.y == lab).sum())} files "
+                      f"(night {int((hour[df.y == lab] < 6).sum())})" for name, lab in (("leak", 1), ("no-leak", 0)))
     res = pd.DataFrame(out).round(4)
+    res = pd.concat([res, pd.DataFrame([dict(cue="time_of_day_coverage", model_visible=True, n_stations=len(st),
+                                             notes=f"time in name: {cover}")])], ignore_index=True)
     res.to_csv(result_path("noise_logger_metadata_rule.csv"), index=False)
     print(res.to_string(index=False))
 

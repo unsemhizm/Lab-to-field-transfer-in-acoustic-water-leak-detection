@@ -8,7 +8,7 @@
 
 Each step runs as a separate process. Its complete console output is written to
 results/runs/logs/<id>_<name>.log, and results/runs/run_summary.csv records status and runtime of
-every step (ok / failed / skipped). Steps whose inputs cannot exist are skipped with the reason:
+every step (ok / failed / skipped); rows of earlier partial runs are kept and a re-run step replaces its row. Steps whose inputs cannot exist are skipped with the reason:
 the LeakNet and HybridLeakDetector steps need data/processed/, which is not on Mendeley.
 GPU steps stop immediately if CUDA is unavailable (no silent CPU fallback).
 """
@@ -85,7 +85,18 @@ def main():
     logs = paths.RESULTS_DIR / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     summary_path = paths.RESULTS_DIR / "run_summary.csv"
+    previous = {}                                   # keep the rows of earlier (partial) runs
+    if summary_path.exists():
+        with open(summary_path, newline="", encoding="utf-8") as fh:
+            previous = {r["step"]: r for r in csv.DictReader(fh)}
     rows = []
+
+    def write_summary():
+        merged = {**previous, **{r["step"]: r for r in rows}}
+        with open(summary_path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["step", "script", "status", "minutes", "log", "note"])
+            w.writeheader()
+            w.writerows(merged[k] for k in sorted(merged))
     started = args.start is None
     for sid, script, extra, dev, rt, req in STEPS:
         started = started or sid == args.start
@@ -113,16 +124,10 @@ def main():
         rows.append(dict(step=sid, script=script, status=status, minutes=minutes, log=str(log.relative_to(ROOT)) if log.is_relative_to(ROOT) else str(log),
                          note="" if code == 0 else f"exit code {code}; see the log"))
         print(f"=== step {sid} {status} in {minutes} min", flush=True)
-        with open(summary_path, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=["step", "script", "status", "minutes", "log", "note"])
-            w.writeheader()
-            w.writerows(rows)
+        write_summary()
         if code and not args.keep_going:
             sys.exit(f"step {sid} failed ({script}); fix it and resume with --from {sid}, or use --keep-going")
-    with open(summary_path, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=["step", "script", "status", "minutes", "log", "note"])
-        w.writeheader()
-        w.writerows(rows)
+    write_summary()
     print("\nsummary:", summary_path)
     for r in rows:
         print(f"  {r['step']}  {r['status']:8s} {r['minutes']:>6} min  {r['script']}  {r['note']}")

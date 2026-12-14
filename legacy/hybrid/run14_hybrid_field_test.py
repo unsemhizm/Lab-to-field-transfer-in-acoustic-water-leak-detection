@@ -77,6 +77,22 @@ from preprocessing.signals import (                           # noqa: E402
 
 device = _require_cuda()
 print(f'Device: {device}')
+
+# Parallel per-file preprocessing (reproduction run, approved by the authors): the VMD of the field
+# hydrophone files and the xlsx reads of the MEMS files run in joblib workers. Both are deterministic,
+# so the results are identical to the sequential loop; exceptions are returned and handled as before.
+from joblib import Parallel, delayed  # noqa: E402
+
+
+def _try(fn, *a, **k):
+    try:
+        return fn(*a, **k)
+    except Exception as e:  # handled per file in the loops below, as in the sequential code
+        return e
+
+
+def _parallel_map(fn, files, **k):
+    return dict(zip(files, Parallel(n_jobs=-1)(delayed(_try)(fn, f, **k) for f in files)))
 os.makedirs(LEGACY_OUT + '/figures', exist_ok=True)
 os.makedirs(LEGACY_OUT + '/models', exist_ok=True)
 
@@ -364,13 +380,16 @@ else:
         if DEBUG_MAX_FILES:
             files = files[:DEBUG_MAX_FILES]
 
+        _pre = _parallel_map(preprocess_acoustic_field, files, target_sr=HYDRO_SR)
         for fpath in files:
             fname = os.path.basename(fpath)
             # sub-site group: first two parts of the file name (e.g. "1.1", "2.3")
             sub_site = '.'.join(fname.split('.')[:2])
             t0 = time.time()
             try:
-                specs = preprocess_acoustic_field(fpath, target_sr=HYDRO_SR)
+                specs = _pre[fpath]
+                if isinstance(specs, Exception):
+                    raise specs
             except Exception as e:
                 print(f'  [SKIP] {fname}: {e}')
                 n_skip_h += 1
@@ -515,6 +534,7 @@ else:
         if DEBUG_MAX_FILES:
             files = files[:DEBUG_MAX_FILES]
 
+        _xlsx = _parallel_map(pd.read_excel, files)
         for fpath in files:
             fname = os.path.basename(fpath)
             t0 = time.time()
@@ -522,7 +542,9 @@ else:
                 # inline MEMS block processing, including the gravity correction.
                 # used instead of preprocess_mems_field so that signals.py
                 # does not depend on the lab-specific constant (lab_std_mems).
-                _df = pd.read_excel(fpath)
+                _df = _xlsx[fpath]
+                if isinstance(_df, Exception):
+                    raise _df
                 _mask = pd.to_numeric(_df.iloc[:, 0], errors='coerce').notna()
                 _df = _df[_mask].copy()
                 _dp = pd.to_numeric(_df.iloc[:, 0]).values

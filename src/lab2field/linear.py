@@ -4,7 +4,8 @@ Three solvers are kept because the paper's numbers were produced with all three;
 solver changes the fourth decimal of some results. Each function documents which experiments
 use it.
 
-* :func:`fit_logistic`            exact Newton-IRLS, class-balanced weights, optional lab prior (LR-PRIOR).
+* :func:`fit_logistic`            exact Newton-IRLS, class-balanced weights; with ``prior=`` it solves
+                                  LR-PRIOR with :func:`fit_lr_prior_lbfgsb` instead (see below).
                                   Experiments 66, 75, 77 (``max_iter=10, intercept_reg=1e-5``) and the
                                   experiment-67 variant (``max_iter=9, intercept_reg=1e-6, solver='cholesky'``).
 * :func:`fit_logistic_lbfgs`      L-BFGS on the same balanced objective; split ladder (experiments 65, 68).
@@ -12,6 +13,13 @@ use it.
 
 LR-PRIOR (Eq. 1 of the paper) replaces the usual ridge penalty by (lambda/2)||w - w_lab||^2, so the
 field model stays close to the lab decision direction; the intercept is free and starts at b_lab.
+
+Why LR-PRIOR never uses the undamped Newton step: the field windows lie far from the lab data, so at
+the lab starting point the predictions saturate, the curvature of the (almost unpenalised) intercept
+vanishes and the first Newton step sends the intercept to ~1e4 (all scores 1.0, AUC 0.5). This was
+found in the independent re-run (December 2026). The paper's LR-PRIOR values (Table D2, Table 6,
+Figure 10c) equal the converged L-BFGS-B solution of experiments 61-63 to four decimals, so
+``fit_logistic(prior=...)`` now calls the same L-BFGS-B solver.
 """
 from __future__ import annotations
 
@@ -52,6 +60,11 @@ def fit_logistic(X: torch.Tensor, y: torch.Tensor, C: float = 0.01, *, prior: tu
     Returns (w, b) with w on the device and b as a Python float.
     """
     dev = X.device
+    if prior is not None:                     # converged LR-PRIOR (see module docstring)
+        w0, b0, lam = prior
+        w, b = fit_lr_prior_lbfgsb(X.detach().cpu().numpy(), y.detach().cpu().numpy(),
+                                   w0.detach().cpu().numpy().reshape(-1), float(b0), float(lam), maxiter=500)
+        return torch.as_tensor(w, dtype=torch.float32, device=dev), b
     n, d = X.shape
     Xf, yf = X.to(torch.float32), y.to(torch.float32)
     sw = balanced_weights(yf)
@@ -139,8 +152,12 @@ def fit_logistic_lbfgs(X_tr, y_tr, X_te, C: float = 0.1, device=None, seed: int 
         return torch.sigmoid((Xte @ w).squeeze(1) + b).cpu().numpy()
 
 
-def fit_lr_prior_lbfgsb(X, y, w0, b0, lam: float = 0.1):
-    """LR-PRIOR in float64 with scipy L-BFGS-B (used on 256-d ResNet features in experiment 67)."""
+def fit_lr_prior_lbfgsb(X, y, w0, b0, lam: float = 0.1, maxiter: int | None = None):
+    """LR-PRIOR in float64 with scipy L-BFGS-B.
+
+    Experiment 67 (256-d ResNet features) uses scipy's default iteration limit; the 2048-d PANNs
+    callers use ``maxiter=500``, as experiments 61-63 did.
+    """
     X, y, w0 = np.asarray(X, np.float64), np.asarray(y, np.float64), np.asarray(w0, np.float64)
     n = len(y)
     n1, n0 = max(y.sum(), 1.0), max(n - y.sum(), 1.0)
@@ -154,7 +171,8 @@ def fit_lr_prior_lbfgsb(X, y, w0, b0, lam: float = 0.1):
         loss = np.sum(alpha * (np.logaddexp(0.0, z) - y * z)) + 0.5 * lam * np.sum((w - w0) ** 2)
         return loss, np.append(X.T @ (alpha * (p - y)) + lam * (w - w0), float(np.sum(alpha * (p - y))))
 
-    res = minimize(objective, np.append(w0, float(b0)), jac=True, method="L-BFGS-B")
+    res = minimize(objective, np.append(w0, float(b0)), jac=True, method="L-BFGS-B",
+                   options=None if maxiter is None else {"maxiter": maxiter})
     return res.x[:-1], float(res.x[-1])
 
 

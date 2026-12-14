@@ -16,10 +16,11 @@ dependencies:
       - xgboost==3.2.0
       - librosa==0.11.0
       - soundfile==0.14.0
-      - PyWavelets==1.9.0
+      - PyWavelets==1.8.0   # 1.9 needs Python >= 3.11
+      - openpyxl>=3.1
       - joblib==1.6.0
       - matplotlib==3.10.9
       - panns-inference==0.1.1
-      - transformers          # AST embeddings (Appendix C) only
+      - transformers>=4.40,<4.58   # AST embeddings (Appendix C) only; 5.x needs torch>=2.6
       - vmdpy==0.2            # legacy HybridLeakDetector preprocessing only
-      - pytest
+      - pytest>=8,<9

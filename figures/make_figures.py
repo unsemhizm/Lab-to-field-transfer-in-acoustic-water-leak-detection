@@ -355,6 +355,7 @@ def fig07():
 def fig08():
     ps = rd("experiment_75_unlabeled_methods_site_scores.csv")
     score = "p" if "p" in ps.columns else "score"
+    ps = ps.rename(columns={"unit": "group"})   # fresh runs name the site column "unit"
     a = ps[ps.method == "zero_shot"].set_index("group")
     b = ps[ps.method == "channel_aug"].set_index("group").loc[a.index]
     a = a.assign(block=np.where(a.sr == 4096, 0, np.where(a.y == 1, 1, 2)))

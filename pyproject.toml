@@ -20,16 +20,17 @@ dependencies = [
     "xgboost==3.2.0",
     "librosa==0.11.0",
     "soundfile==0.14.0",
-    "PyWavelets==1.9.0",
+    "PyWavelets==1.8.0",   # 1.9 needs Python >= 3.11
+    "openpyxl>=3.1",       # MEMS .xlsx files (legacy HybridLeakDetector)
     "joblib==1.6.0",
     "matplotlib==3.10.9",
     "panns-inference==0.1.1",
 ]
 
 [project.optional-dependencies]
-appendix = ["transformers"]          # AST embeddings (Appendix C)
+appendix = ["transformers>=4.40,<4.58"]   # AST embeddings (Appendix C); 5.x needs torch>=2.6
 legacy = ["vmdpy==0.2"]              # HybridLeakDetector preprocessing
-test = ["pytest"]
+test = ["pytest>=8,<9"]
 
 [project.scripts]
 lab2field-fetch-data = "lab2field.fetch:main"

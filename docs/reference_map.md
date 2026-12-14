@@ -56,7 +56,10 @@ re-run. Run `scripts/run_all.py` and then `scripts/compare_to_reference.py` befo
    LR-PRIOR row). The CSV therefore comes from an earlier version of the script. In the current code
    the row labelled "zero-shot (network output)" in the paper is computed with the lab L2-LR head on
    the frozen features. A re-run settles the labels; the rows 1+1 / 2+2 for fine-tuning come from a
-   separately trained base network, as in the original pipeline.
+   separately trained base network, as in the original pipeline. *Re-run (December 2026):* with the lab
+   L2-LR head the row gives 0.250 (1+1 and 2+2), not 0.500, and the fine-tuning rows move by up to
+   0.21 with a freshly trained base network. The ResNet rows of Table D2 are therefore single-training
+   values; the ordering LR-PRIOR > fine-tuning holds in both runs.
 3. **Three GPU logistic-regression solvers** are used in the original code (Newton-IRLS with
    10 or 9 iterations and different intercept penalties, and L-BFGS). They are kept separately in
    `lab2field/linear.py` so the paper's numbers are reproduced; they agree to about the third decimal.
@@ -66,3 +69,11 @@ re-run. Run `scripts/run_all.py` and then `scripts/compare_to_reference.py` befo
 5. **Archive data set**: the original window cache also contained an archive data set of unknown
    provenance (`dataset_YAMnet`), never used in the paper. It is left out here; because it came last
    in the recording list, leaving it out does not change any other row.
+6. **LR-PRIOR solver** (found in the independent re-run, December 2026): the undamped Newton-IRLS
+   step diverged on every LR-PRIOR fit (intercept ~2.8e4, AUC 0.5). The saved LR-PRIOR values of
+   experiment 66 equal the converged L-BFGS-B values of experiments 61-63 to four decimals
+   (0.8512 / 0.9266 / 0.9365), so `linear.fit_logistic(prior=...)` now uses the same L-BFGS-B solver.
+7. **HybridLeakDetector head (Section 4.1)**: with the saved feature files the site AUC (0.150) is
+   reproduced exactly, but window AUC and accuracy differ slightly (0.2046 vs 0.2053; one site crosses
+   the 0.5 threshold), most likely an xgboost version difference. Retraining the network (step 10)
+   gives 0.125 (0.000-0.325).
