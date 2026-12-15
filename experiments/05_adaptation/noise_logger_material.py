@@ -56,6 +56,7 @@ def main():
     mu_a, sd_a = linear.standardize_fit(t(X_aug))
     w_a, b_a = linear.fit_logistic((t(X_aug) - mu_a) / sd_a, t(np.tile(y_lab, 1 + E_aug.shape[0])), C=0.01)
 
+    lab_prior = linear.PannsLabPrior(X_lab, y_lab)                 # LR-PRIOR as in experiments 61-63
     E_nl, y_nl, station = caches.load_noise_logger_panns()
     mat, rec = window_layout()
     assert len(mat) == len(E_nl), "noise-logger cache and file listing disagree"
@@ -82,8 +83,7 @@ def main():
         for held in sorted(set(gm)):
             tr, te = gm != held, gm == held
             p_field[te], *_ = linear.fit_predict_standardized(t(Em[tr]), t(ym[tr]), t(Em[te]), C=0.1)
-            w, b = linear.fit_logistic((t(Em[tr]) - mu_l) / sd_l, t(ym[tr]), prior=(w_l, b_l, 0.1))
-            p_prior[te] = linear.predict_logistic((t(Em[te]) - mu_l) / sd_l, w, b)
+            p_prior[te] = lab_prior.fit_predict(Em[tr], ym[tr], Em[te], lam=0.1)
         rows.append(row(stratum, "whole-file split (5-fold, field PANNs + LR)", ym, p_file, rm,
                         notes="files of one station can fall in training and test"))
         rows.append(row(stratum, "station LOSO, field-only", ym, p_field, gm))

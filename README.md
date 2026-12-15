@@ -98,7 +98,7 @@ data. The full pipeline then needs a CUDA GPU:
 
 ```
 python scripts/run_all.py --list          # 36 steps with device and approximate runtime
-python scripts/run_all.py                 # about 5-6 h on a laptop RTX 4050
+python scripts/run_all.py                 # about 13 h on a laptop GPU (see "Independent re-run")
 python scripts/compare_to_reference.py
 ```
 
@@ -106,6 +106,37 @@ Statistics (bootstrap intervals, exact permutation tests, Holm correction) are d
 tests check that they reproduce the reference files exactly. CPU models use fixed seeds. GPU-trained
 networks are not bit-for-bit deterministic, which is why the paper reports two LeakNet repeats. A fresh
 run is expected to fall within that variation.
+
+On Windows with a non-UTF-8 system locale (for example cp1254), set `PYTHONUTF8=1` before installing and
+running; otherwise paths and CSV files with non-ASCII characters are read in the wrong encoding.
+
+## Independent re-run (December 2026)
+
+Eren Bezgin re-ran the whole pipeline from a clean checkout on a second machine (laptop RTX 4060):
+35 of 36 steps completed, 799.9 min net (steps 08 and 09, the LeakNet
+repeats, take about 4 h each). We then re-ran every step whose result differed on the original laptop
+RTX 4050. What this showed:
+
+- **Identical to the reference:** dataset counts, the sampling-rate rule (0.850), PANNs zero-shot
+  (0.325), channel augmentation (0.6375, device AUC 0.5065), nested LOSO (0.700), the split ladder,
+  the channel experiments and their Holm-corrected tests, the noise-logger metadata rule, the
+  recording-time controls and every LR-PRIOR value on PANNs embeddings (Table D2: 0.8512 / 0.9266 /
+  0.9365; noise logger 0.635, metal pipes 0.7778; pure-night 1+1 and 2+2 1.000).
+- **Close:** LeakNet lab LOEO 0.961 / 0.898 (paper repeats 0.965 / 0.867); the HybridLeakDetector
+  hydrophone branch 0.125 (RTX 4060) and 0.163 (RTX 4050), paper 0.150.
+- **Retrained networks vary more than the paper's two repeats suggest.** The hydrophone ResNet gave a
+  field AUC of 0.750 on the RTX 4050 (the paper's value) but 0.900 on the RTX 4060; its 8092 Hz AUC
+  was 0.167 and 0.667 (paper 0.500). The common-band ResNet zero-shot field rows ranged 0.05-0.46
+  across the two runs (paper 0.10-0.54). The qualitative conclusions (no lab model transfers; in the Table D2
+  layout LR-PRIOR is at least as good as full fine-tuning) held in every run; single-run network numbers should be read with this
+  spread in mind.
+- **Fixed in this repository:** the LR-PRIOR solver (an undamped Newton step diverged on field data;
+  see `src/lab2field/linear.py`), Figure 8 column naming, the run-summary merge, the noise-logger
+  time-of-day note, and dependency pins (PyWavelets 1.8.0, openpyxl, pytest < 9, transformers < 4.58
+  for the AST appendix). Remaining differences are listed in `docs/reference_map.md`.
+
+We thank Eren Bezgin for the independent re-run, which found the LR-PRIOR divergence and most of the
+environment issues above.
 
 ## Compute
 

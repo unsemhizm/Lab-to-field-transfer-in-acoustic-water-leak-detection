@@ -10,6 +10,8 @@ use it.
                                   experiment-67 variant (``max_iter=9, intercept_reg=1e-6, solver='cholesky'``).
 * :func:`fit_logistic_lbfgs`      L-BFGS on the same balanced objective; split ladder (experiments 65, 68).
 * :func:`fit_lr_prior_lbfgsb`     float64 L-BFGS-B LR-PRIOR on 256-d ResNet features (experiment 67).
+* :class:`PannsLabPrior`          LR-PRIOR on PANNs embeddings with the experiment 61-63 numerics
+                                  (sklearn float64 lab head + L-BFGS-B); Table D2, Table 6, Fig. 10c.
 
 LR-PRIOR (Eq. 1 of the paper) replaces the usual ridge penalty by (lambda/2)||w - w_lab||^2, so the
 field model stays close to the lab decision direction; the intercept is free and starts at b_lab.
@@ -19,7 +21,10 @@ the lab starting point the predictions saturate, the curvature of the (almost un
 vanishes and the first Newton step sends the intercept to ~1e4 (all scores 1.0, AUC 0.5). This was
 found in the independent re-run (December 2026). The paper's LR-PRIOR values (Table D2, Table 6,
 Figure 10c) equal the converged L-BFGS-B solution of experiments 61-63 to four decimals, so
-``fit_logistic(prior=...)`` now calls the same L-BFGS-B solver.
+``fit_logistic(prior=...)`` now calls the same L-BFGS-B solver. A second re-run on the original
+RTX 4050 showed that, in 2048-d with a few field sites, the third decimal also depends on how the lab
+head is fitted (float32 Newton vs. float64 sklearn); the PANNs scripts therefore use
+:class:`PannsLabPrior`, which reproduces the reference values exactly.
 """
 from __future__ import annotations
 
@@ -174,6 +179,55 @@ def fit_lr_prior_lbfgsb(X, y, w0, b0, lam: float = 0.1, maxiter: int | None = No
     res = minimize(objective, np.append(w0, float(b0)), jac=True, method="L-BFGS-B",
                    options=None if maxiter is None else {"maxiter": maxiter})
     return res.x[:-1], float(res.x[-1])
+
+
+class PannsLabPrior:
+    """LR-PRIOR on PANNs embeddings exactly as experiments 61-63 computed it (Table D2, Table 6, Fig. 10c).
+
+    Lab head: sklearn StandardScaler + LogisticRegression(C=0.01, max_iter=5000), balanced sample
+    weights, float64. Field fit: L-BFGS-B (maxiter=500) on (lam/2)||w - w_lab||^2 plus the balanced,
+    normalised log-loss, field windows scaled with the lab scaler. LR-PRIOR in 2048-d with a few field
+    sites is ill-conditioned, so small numerical differences in the prior (a float32 Newton lab head)
+    move the third decimal; this class removes them. Verified in December 2026: it reproduces
+    0.8512 / 0.9266 / 0.9365 (1+1 / 1+2 / 2+2) of the reference to four decimals.
+    """
+
+    def __init__(self, X_lab, y_lab, C: float = 0.01, seed: int = 42):
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.preprocessing import StandardScaler
+        from sklearn.utils.class_weight import compute_sample_weight
+        X_lab, y_lab = _np64(X_lab), _np64(y_lab).astype(int)
+        self.scaler = StandardScaler().fit(X_lab)
+        lab = LogisticRegression(C=C, max_iter=5000, random_state=seed).fit(
+            self.scale(X_lab), y_lab, sample_weight=compute_sample_weight("balanced", y_lab))
+        self.w, self.b = lab.coef_[0], float(lab.intercept_[0])
+
+    def scale(self, X) -> np.ndarray:
+        return np.nan_to_num(self.scaler.transform(_np64(X)))
+
+    def fit_predict(self, X_tr, y_tr, X_te, lam: float = 0.1, maxiter: int = 500) -> np.ndarray:
+        from sklearn.utils.class_weight import compute_sample_weight
+        Xs, y = self.scale(X_tr), _np64(y_tr)
+        a = compute_sample_weight("balanced", y.astype(int))
+        a = a / a.sum()
+
+        def objective(theta):
+            w, b = theta[:-1], theta[-1]
+            z = Xs @ w + b
+            p = 1.0 / (1.0 + np.exp(-np.clip(z, -30, 30)))
+            dw = w - self.w
+            return (float(np.sum(a * (np.logaddexp(0, z) - y * z)) + 0.5 * lam * dw @ dw),
+                    np.append(Xs.T @ (a * (p - y)) + lam * dw, np.sum(a * (p - y))))
+
+        th = minimize(objective, np.append(self.w, self.b), jac=True, method="L-BFGS-B",
+                      options={"maxiter": maxiter}).x
+        return 1.0 / (1.0 + np.exp(-np.clip(self.scale(X_te) @ th[:-1] + th[-1], -30, 30)))
+
+
+def _np64(a) -> np.ndarray:
+    if isinstance(a, torch.Tensor):
+        a = a.detach().cpu().numpy()
+    return np.asarray(a, dtype=np.float64)
 
 
 # --------------------------------------------------------------------------- unlabelled alignment

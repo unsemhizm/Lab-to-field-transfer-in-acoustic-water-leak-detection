@@ -59,7 +59,12 @@ re-run. Run `scripts/run_all.py` and then `scripts/compare_to_reference.py` befo
    separately trained base network, as in the original pipeline. *Re-run (December 2026):* with the lab
    L2-LR head the row gives 0.250 (1+1 and 2+2), not 0.500, and the fine-tuning rows move by up to
    0.21 with a freshly trained base network. The ResNet rows of Table D2 are therefore single-training
-   values; the ordering LR-PRIOR > fine-tuning holds in both runs.
+   values; the ordering LR-PRIOR > fine-tuning holds in both runs. Two further trainings on the
+   original RTX 4050 gave 0.167 / 0.167 and 0.000 / 0.000 for that row, full fine-tuning 0.732 / 0.704
+   and 0.732 / 0.635, and LR-PRIOR (experiment 67 layout) 0.851 / 0.930 / 0.943, so the ordering
+   holds in the Table D2 layout. In this script's own extra frozen + LR-PRIOR row (experiment 66
+   layout) LR-PRIOR fell slightly below full fine-tuning in 1+1 (0.682 / 0.696 vs. 0.732) and stayed
+   above it in 2+2.
 3. **Three GPU logistic-regression solvers** are used in the original code (Newton-IRLS with
    10 or 9 iterations and different intercept penalties, and L-BFGS). They are kept separately in
    `lab2field/linear.py` so the paper's numbers are reproduced; they agree to about the third decimal.
@@ -73,7 +78,18 @@ re-run. Run `scripts/run_all.py` and then `scripts/compare_to_reference.py` befo
    step diverged on every LR-PRIOR fit (intercept ~2.8e4, AUC 0.5). The saved LR-PRIOR values of
    experiment 66 equal the converged L-BFGS-B values of experiments 61-63 to four decimals
    (0.8512 / 0.9266 / 0.9365), so `linear.fit_logistic(prior=...)` now uses the same L-BFGS-B solver.
+   A second re-run on the original RTX 4050 showed that the converged solution still moved in the third
+   decimal (0.836 / 0.915 / 0.931) when the lab prior came from the float32 Newton head. The PANNs
+   scripts (Table D2, noise-logger Table 6, pure-night control) now use `linear.PannsLabPrior`, the
+   experiment 61-63 numerics (sklearn float64 lab head, L-BFGS-B with maxiter 500). With it every PANNs
+   LR-PRIOR value of the paper is reproduced to four decimals: D2 0.8512 / 0.9266 / 0.9365; noise
+   logger 0.635 / 0.7778 / 0.000; pure night 1.000 (accuracy 0.950 / 1.000). Only the all-stations
+   noise-logger accuracy at 0.5 differs (0.533 vs. 0.500).
 7. **HybridLeakDetector head (Section 4.1)**: with the saved feature files the site AUC (0.150) is
    reproduced exactly, but window AUC and accuracy differ slightly (0.2046 vs 0.2053; one site crosses
    the 0.5 threshold), most likely an xgboost version difference. Retraining the network (step 10)
-   gives 0.125 (0.000-0.325).
+   gives 0.125 (0.000-0.325) on an RTX 4060 and 0.163 (0.000-0.400) on the original RTX 4050.
+8. **Hydrophone ResNet (Table 5, "LeakNet hydrophone branch")**: retraining changes the field AUC.
+   The original RTX 4050 re-run gave 0.750 (the paper's value; XGBoost head 0.750 vs. 0.663), the
+   RTX 4060 re-run 0.900 (0.825), which exceeds the sampling-rate rule (0.850). The 8092 Hz AUC stays
+   weak in every run (0.167-0.667), so the device confound remains.

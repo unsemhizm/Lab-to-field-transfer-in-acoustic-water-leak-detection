@@ -80,17 +80,14 @@ def main():
     Xn, sn, yn = X[n], site[n], y[n]
     rows.append(unit_row("8092 Hz, night only (7 sites)", "field-only night LOSO (PANNs + LR, C=0.1)", yn,
                          loso_linear(Xn, yn, sn), sn))
-    mu_l, sd_l = linear.standardize_fit(t(E[lab_tr]))
-    w_l, b_l = linear.fit_logistic((t(E[lab_tr]) - mu_l) / sd_l, t(y_lab), C=0.01)
-    Xn_l = (t(Xn) - mu_l) / sd_l
+    lab_prior = linear.PannsLabPrior(E[lab_tr], y_lab)              # LR-PRIOR as in experiments 61-63
     pos = ["Leak_3.1", "Leak_3.2", "Leak_3.3"]
     neg = ["No-Leak_2.1", "No-Leak_2.2", "No-Leak_2.3", "No-Leak_2.4"]
     for kp, kn in ((1, 1), (2, 2)):
         aucs, accs = [], []
         for p_tr, n_tr in splits.few_label_splits(pos, neg, kp, kn):
             itr = np.isin(sn, list(set(p_tr) | set(n_tr)))
-            w, b = linear.fit_logistic(Xn_l[itr], t(yn[itr]), prior=(w_l, b_l, 0.1))
-            u = metrics.unit_scores(linear.predict_logistic(Xn_l[~itr], w, b), yn[~itr], sn[~itr])
+            u = metrics.unit_scores(lab_prior.fit_predict(Xn[itr], yn[itr], Xn[~itr], lam=0.1), yn[~itr], sn[~itr])
             aucs.append(roc_auc_score(u.y, u.score))
             accs.append(accuracy_score(u.y, (u.score >= 0.5).astype(int)))
         rows.append(dict(subset="8092 Hz, night only (7 sites)", method=f"LR-PRIOR {kp}+{kn} (lambda=0.1, {len(aucs)} splits)",

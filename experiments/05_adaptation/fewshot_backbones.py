@@ -72,6 +72,7 @@ def main():
     mu_p, sd_p = linear.standardize_fit(X_lab)
     X_lab_s = (X_lab - mu_p) / sd_p
     w_lab, b_lab = linear.fit_logistic(X_lab_s, y_lab, C=0.01)
+    lab_prior = linear.PannsLabPrior(E[lab_tr], y_lab)               # LR-PRIOR as in experiments 61-63
 
     torch.manual_seed(SEED)
     lab_mlp = MLPAdapter().to(DEV)                                     # lab pre-training of the adapter
@@ -101,8 +102,7 @@ def main():
                 Xtr_f, Xte_f = (Xtr - mu_f) / sd_f, (Xte - mu_f) / sd_f
 
                 res["lab-only linear (zero-shot)"].append(score(linear.predict_logistic(Xte_l, w_lab, b_lab)))
-                w, b = linear.fit_logistic(Xtr_l, ytr, prior=(w_lab, b_lab, 0.1))
-                res["LR-PRIOR (lambda=0.1)"].append(score(linear.predict_logistic(Xte_l, w, b)))
+                res["LR-PRIOR (lambda=0.1)"].append(score(lab_prior.fit_predict(Xtr, ytr, Xte, lam=0.1)))
                 w, b = linear.fit_logistic(Xtr_f, ytr, C=0.1)
                 res["field-only linear"].append(score(linear.predict_logistic(Xte_f, w, b)))
 
