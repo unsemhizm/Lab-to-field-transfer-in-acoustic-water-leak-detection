@@ -58,7 +58,7 @@ re-run. Run `scripts/run_all.py` and then `scripts/compare_to_reference.py` befo
    the frozen features. A re-run settles the labels; the rows 1+1 / 2+2 for fine-tuning come from a
    separately trained base network, as in the original pipeline. *Re-run (December 2026):* with the lab
    L2-LR head the row gives 0.250 (1+1 and 2+2), not 0.500, and the fine-tuning rows move by up to
-   0.21 with a freshly trained base network. The ResNet rows of Table D2 are therefore single-training
+   0.21 with a freshly trained base network. The ResNet rows of Table D2 are therefore saved-run
    values; the ordering LR-PRIOR > fine-tuning holds in both runs. Two further trainings on the
    original RTX 4050 gave 0.167 / 0.167 and 0.000 / 0.000 for that row, full fine-tuning 0.732 / 0.704
    and 0.732 / 0.635, and LR-PRIOR (experiment 67 layout) 0.851 / 0.930 / 0.943, so the ordering

@@ -128,7 +128,7 @@ RTX 4050. What this showed:
   field AUC of 0.750 on the RTX 4050 (the paper's value) but 0.900 on the RTX 4060; its 8092 Hz AUC
   was 0.167 and 0.667 (paper 0.500). The common-band ResNet zero-shot field rows ranged 0.05-0.46
   across the two runs (paper 0.10-0.54). The qualitative conclusions (no lab model transfers; in the Table D2
-  layout LR-PRIOR is at least as good as full fine-tuning) held in every run; single-run network numbers should be read with this
+  layout LR-PRIOR is at least as good as full fine-tuning) held in every run; the saved network numbers should be read with this
   spread in mind.
 - **Fixed in this repository:** the LR-PRIOR solver (an undamped Newton step diverged on field data;
   see `src/lab2field/linear.py`), Figure 8 column naming, the run-summary merge, the noise-logger
